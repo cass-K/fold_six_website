@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kristina Cassandra Magan | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --bg: #100609;
+    --card: #1d0d12;
+    --red: #bd263e;
+    --gold: #eac879;
+    --white: #fff4ed;
+    --muted: #bca9ad;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #8e142b;
+    filter: blur(180px);
+    opacity: .2;
+    top: 10%;
+    right: -150px;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(16,6,9,.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-family: 'Playfair Display';
+    font-size: 23px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    color: var(--muted);
+    margin: 22px 0;
+    line-height: 1.9;
+    max-width: 520px;
+}
+
+.typing {
+    color: var(--gold);
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--gold);
+    color: #1a080c;
+}
+
+.secondary {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #bd263e55;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 150px 150px 25px 25px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 50px #bd263e35;
+    transition: .5s;
+}
+
+.hero-image img:hover {
+    transform: translateY(-10px) rotate(2deg);
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 85px 10%;
+    scroll-margin-top: 70px;
+}
+
+.section-label {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+/* ABOUT */
+.about-box {
+    background: linear-gradient(135deg,#291018,#16090e);
+    border: 1px solid #ffffff15;
+    padding: 35px;
+    border-radius: 20px;
+    line-height: 2;
+    color: var(--muted);
+    transition: .4s;
+}
+
+.about-box:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+/* INFORMATION */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.info-card small {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* EDUCATION */
+.timeline {
+    border-left: 2px solid var(--red);
+    margin-left: 10px;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 20px;
+    background: var(--card);
+    margin-bottom: 22px;
+    border-radius: 12px;
+    border: 1px solid #ffffff12;
+    transition: .3s;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 25px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.timeline-item:hover {
+    transform: translateX(10px);
+    border-color: var(--gold);
+}
+
+.timeline-item small {
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+/* SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: linear-gradient(145deg,#35121d,#1b0a10);
+    border: 1px solid #ffffff15;
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 16px;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px #bd263e30;
+}
+
+.skill-card .emoji {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 14px;
+}
+
+/* QUALIFICATIONS */
+.qualities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.quality {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 13px 25px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.quality:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+/* MUSIC */
+.music-box {
+    background: linear-gradient(120deg,#47101e,#210b13);
+    border: 1px solid #b52b43;
+    border-radius: 18px;
+    padding: 25px;
+    max-width: 500px;
+}
+
+.music-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* CONTACT */
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#49101e,#1b090e);
+    border: 1px solid #ffffff15;
+    padding: 45px 20px;
+    border-radius: 20px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #ffffff15;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BACK TO TOP */
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 99;
+}
+
+/* MOBILE */
+@media(max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 270px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 400px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACHIEVEMENT BUTTON */
+.achievement-link {
+    display: inline-block;
+    margin-top: 22px;
+    text-align: center;
+}
+
+/* ACHIEVEMENTS AND WEBSITE PROCESS */
+.achievement-grid,
+.build-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.achievement-card,
+.build-card {
+    background: linear-gradient(145deg,#291018,#16090e);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.achievement-card:hover,
+.build-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.achievement-card h3,
+.build-card h3 {
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.achievement-card p,
+.build-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.achievement-card ul {
+    color: var(--muted);
+    padding-left: 20px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.reference-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.reference-links a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 750px) {
+    .achievement-grid,
+    .build-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.achievement-proof {
+    margin: 15px 0 20px;
+    text-align: center;
+}
+
+.achievement-proof img {
+    width: 100%;
+    max-width: 300px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #d4af37;
+    display: block;
+    margin: 10px auto;
+}
+
+.achievement-proof p {
+    font-size: 13px;
+    color: #d4af37;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* FOOTER BACK TO HOME BUTTON */
+.footer-home-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.footer-home-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #bd263e55;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">KCM.</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#information">Profile</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#my-process">My Process</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>
+            Kristina<br>
+            Cassandra <span>Magan.</span>
+        </h1>
+
+        <p class="hero-description">
+            A passionate learner exploring the world of
+            robotics, technology, photography, and media.
+            Always curious, creative, and ready to learn.
+        </p>
+
+        <div class="typing" id="typing"></div>
+
+        <div class="buttons">
+            <a href="#about" class="btn primary">Explore My Portfolio ↗</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+    </div>
+
+   <div class="hero-image">
+    <img src="cass.JPG" alt="Kristina Cassandra Magan">
+
+    <a href="#achievements" class="btn primary achievement-link">
+        View My Achievements ↗
+    </a>
+</div>
+
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+    <h2 class="section-title">A Little <span>About Me</span></h2>
+
+    <div class="about-box">
+        Hello! I'm Kristina Cassandra Magan. I am an aspiring
+        robotics, student asistant as programmer and media professional with a strong interest
+        in technology, automation, and film production.
+
+        I enjoy exploring new ideas, developing creative skills,
+        and discovering how technology can help create
+        innovative solutions.
+
+        I believe that learning never stops, and every challenge
+        is an opportunity to grow.
+    </div>
+</section>
+
+<!-- PERSONAL DETAILS -->
+<section id="information" class="reveal">
+    <p class="section-label"> INFORMATION</p>
+    <h2 class="section-title">Personal <span>INFORMATION</span></h2>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <small>FULL NAME</small>
+            <p>Kristina Cassandra Magan</p>
+        </div>
+
+        <div class="info-card">
+            <small>AGE</small>
+            <p>19 Years Old</p>
+        </div>
+
+        <div class="info-card">
+            <small>BIRTHDAY</small>
+            <p>June 20, 2007</p>
+        </div>
+
+        <div class="info-card">
+            <small>EMAIL</small>
+            <p>cassandramagan8@gmail.com</p>
+        </div>
+
+        <div class="info-card">
+            <small>ADDRESS</small>
+            <p>Zone 8, Malaban, Biñan, Laguna</p>
+        </div>
+
+        <div class="info-card">
+            <small>CONTACT</small>
+            <small>Emergency</small>
+            <p> 09422175166 </p>
+            <small>Contact No:</small>
+            <p> 09632466056 </p>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+    <p class="section-label"> MY JOURNEY</p>
+    <h2 class="section-title">Educational <span>Background</span></h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <small>COLLEGE</small>
+            <h3>Polytechnic University of the Philippines</h3>
+        </div>
+
+        <div class="timeline-item">
+            <small>SENIOR HIGH SCHOOL</small>
+            <h3>Senior High School in San Nicolas III, Bacoor City, Cavite</h3>
+        </div>
+
+        <div class="timeline-item">
+            <small>JUNIOR HIGH SCHOOL</small>
+            <h3>Nereo R. Joaquin National High School</h3>
+        </div>
+
+        <div class="timeline-item">
+            <small>ELEMENTARY</small>
+            <h3>Malaban Elementary School</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+    <p class="section-label"> WHAT I CAN DO</p>
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <span class="emoji">🤖</span>
+            <h3>Robotics</h3>
+        </div>
+
+        <div class="skill-card">
+            <span class="emoji">📸</span>
+            <h3>Photography</h3>
+        </div>
+
+        <div class="skill-card">
+            <span class="emoji">🎥</span>
+            <h3>Filming</h3>
+        </div>
+
+        <div class="skill-card">
+            <span class="emoji">⏰</span>
+            <h3>Time Management</h3>
+        </div>
+
+        <!-- ADDED SKILL -->
+        <div class="skill-card">
+            <span class="emoji">💻</span>
+            <h3>Student Assistant Programmer</h3>
+        </div>
+
+    </div>
+</section>
+
+    
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="reveal">
+
+    <p class="section-label">MY EXPERIENCES & MILESTONES</p>
+    <h2 class="section-title">My <span>Achievements</span></h2>
+
+    <div class="achievement-grid">
+
+        <!-- STUDENT ASSISTANT -->
+        <div class="achievement-card">
+            <h3>🎓 Student Assistant</h3>
+
+            <div class="achievement-proof">
+                <img src="E.jpg" alt="Student Assistant Experience">
+                <p>Student Assistant Experience</p>
+            </div>
+
+            <p>
+                As a Student Assistant, I enjoy helping fellow students
+                turn their ideas into creative and meaningful projects.
+                I assist them in exploring technology, developing simple
+                webpages, and bringing their innovations to life.
+            </p>
+
+            <p>
+                Before starting a project, I first discuss the estimated
+                costs and necessary materials with the students to make
+                sure everything is properly planned and budgeted.
+                Through this experience, I continue to develop my
+                communication, problem-solving, teamwork, and technical skills.
+            </p>
+        </div>
+
+
+        <!-- ROBOTICS -->
+        <div class="achievement-card">
+            <h3>🤖 Robotics</h3>
+
+            <ul>
+                <li>
+                    <strong>Best in Research</strong> –
+                    Division Learners Research Conference, Bacoor City.
+
+                    <div class="achievement-proof">
+                        <img src="R.jpg" alt="Best in Research Award">
+                    </div>
+                </li>
+
+                <li>
+                    <strong>2nd Place</strong> –
+                    Robotics 2025 BOXBOT.
+
+                    <div class="achievement-proof">
+                        <img src="M.png" alt="Robotics 2025 BOXBOT Award">
+                    </div>
+                </li>
+            </ul>
+
+            <p>
+                These achievements strengthened my interest in robotics,
+                research, and technological innovation. They also taught
+                me the importance of teamwork, creativity, critical thinking,
+                and developing solutions to real-world problems.
+            </p>
+        </div>
+
+        <!-- LEADERSHIP -->
+<div class="achievement-card">
+    <h3>🌟 Leadership</h3>
+
+    <ul>
+        <li>
+            <strong>Best Organization</strong> –
+            Recognized as Vice President of BKD
+            (Barkada Kontra Droga).
+        </li>
+
+        <li>
+            <strong>Outstanding Multimedia Officer</strong>.
+
+            <div class="achievement-proof">
+                <img src="Outs.png"
+                     alt="Outstanding Multimedia Officer Award">
+                <p> Sorry for low quality, that's the only image I saved.</p>
+            </div>
+        </li>
+    </ul>
+
+    <p>
+        Through these leadership experiences, I developed my ability
+        to work collaboratively, take responsibility, organize tasks,
+        and communicate effectively. These roles also taught me the
+        importance of teamwork, commitment, and active participation
+        in school organizations and activities.
+    </p>
+</div>
+        
+        <!-- STUDENT PROGRAMMER -->
+        <div class="achievement-card">
+            <h3>💻 Student Programmer</h3>
+
+            <ul>
+                <li>
+                    Database management and basic database operations
+                    using SQL.
+                </li>
+
+                <li>
+                    Programming and application development using
+                    NetBeans IDE.
+                </li>
+
+                <li>
+                    Creating and improving webpages using HTML, CSS,
+                    and JavaScript.
+                </li>
+            </ul>
+
+            <div class="achievement-proof">
+                <img src="Me.jpg" alt="Student Programmer Experience">
+            </div>
+
+            <p>
+                I continue to improve my programming skills through
+                practice, exploration, and hands-on projects. I enjoy
+                discovering how different programming languages and
+                development tools work together to create useful
+                digital solutions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- QUALIFICATIONS -->
+<section class="reveal">
+    <p class="section-label"> MY CHARACTER</p>
+    <h2 class="section-title">Personal <span>Qualities</span></h2>
+
+    <div class="qualities">
+        <div class="quality">✨ Creative</div>
+        <div class="quality">🎯 Consistent</div>
+        <div class="quality">💪 Hard Working</div>
+        <div class="quality">🌱 Willing to Learn</div>
+    </div>
+</section>
+
+    <!-- HOW I BUILT MY WEBSITE -->
+<section id="my-process" class="reveal">
+
+    <p class="section-label">BEHIND THE WEBSITE</p>
+    <h2 class="section-title">How I Built <span>My Portfolio</span></h2>
+
+    <div class="build-grid">
+
+        <div class="build-card">
+            <h3>📝 Planning and Designing</h3>
+
+            <p>
+                Una, inisip ko muna kung anong information ang gusto kong
+                ipakita sa portfolio ko, tulad ng personal profile, education,
+                skills, achievements, at contact details. Pinili ko rin ang
+                dark red and gold theme para magkaroon ng simple, elegant,
+                at organized na design.
+            </p>
+        </div>
+
+        <div class="build-card">
+            <h3>🌐 HTML – Structure</h3>
+
+            <p>
+                Ginamit ko ang HTML para buuin ang structure ng website.
+                Dito ko inilagay ang headings, paragraphs, images, buttons,
+                navigation links, at iba't ibang sections ng portfolio.
+            </p>
+        </div>
+
+        <div class="build-card">
+            <h3>🎨 CSS – Design</h3>
+
+            <p>
+                Gumamit ako ng CSS para ayusin ang appearance ng website,
+                kabilang ang colors, fonts, spacing, cards, animations,
+                at responsive layout para mas maayos itong tingnan
+                sa computer at mobile phone.
+            </p>
+        </div>
+
+        <div class="build-card">
+            <h3>⚙️ JavaScript – Interaction</h3>
+
+            <p>
+                Nagdagdag ako ng simple JavaScript features para maging
+                interactive ang website. Kasama rito ang typing text effect,
+                scroll animations, at back to top button.
+            </p>
+        </div>
+
+        <div class="build-card">
+            <h3>🔍 Testing and Improvement</h3>
+
+            <p>
+                Pagkatapos buuin ang website, chine-check ko kung gumagana
+                ang navigation links, buttons, images, at animations.
+                Inaayos ko rin ang layout para mas madaling gamitin at
+                mas malinaw basahin ang bawat section.
+            </p>
+        </div>
+
+        <div class="build-card">
+            <h3>💡 What I Learned</h3>
+
+            <p>
+                Sa paggawa ng portfolio na ito, mas naintindihan ko kung
+                paano nagtutulungan ang HTML, CSS, at JavaScript. Natutunan
+                ko rin na kailangan ng patience, creativity, research,
+                at continuous practice para mas mapaganda ang isang website.
+                Hindi man perfect agad ang first version, bawat revision
+                ay opportunity para matuto at mag-improve.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="build-card" style="margin-top:20px;">
+
+        <h3>📚 Learning References</h3>
+
+        <p>
+            These are some of the online learning resources I used to
+            study and understand web development concepts.
+        </p>
+
+        <div class="reference-links">
+
+            <a href="https://www.w3schools.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                W3Schools – HTML, CSS, and JavaScript ↗
+            </a>
+
+            <a href="https://codingtemple.disco.co/experiences"
+               target="_blank"
+               rel="noopener noreferrer">
+                Coding Temple – Learning Experiences ↗
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+    <div class="contact-box">
+        <p class="section-label"> GET IN TOUCH</p>
+
+        <h2 class="section-title">
+            Let's Connect <span>!</span>
+        </h2>
+
+        <p>
+            Thank you for visiting my personal portfolio.
+            Feel free to connect with me!
+        </p>
+
+        <div class="buttons" style="justify-content:center">
+
+            <a href="https://www.facebook.com/kristinakc.saynes"
+               target="_blank" class="btn primary">
+               Facebook ↗
+            </a>
+
+            <a href="mailto:cassandramagan8@gmail.com"
+               class="btn secondary">
+               Send an Email ↗
+            </a>
+
+            <!-- ADDED LOCATION BUTTON -->
+            <a href="https://maps.app.goo.gl/5ZD4eSRbnjQF3pc38"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn secondary">
+               📍 My Location ↗
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</button>
+
+<script>
+
+// eto script for animation
+const words = [
+    "Robotics Enthusiast.",
+    "Aspiring Media Professional.",
+    "Creative Learner."
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const current = words[wordIndex];
+    const display = document.getElementById("typing");
+
+    display.textContent = current.substring(0, charIndex);
+
+    if (!deleting) {
+        charIndex++;
+
+        if (charIndex > current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+}
+
+typeEffect();
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+// BACK TO TOP
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+</script>
+
+
+<a href="index.html" class="footer-home-btn">
+ Back to Home Page
+</a>
+</body>
+</html>
